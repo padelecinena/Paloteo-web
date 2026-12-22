@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /palotes/{id} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+    match /burbujas/{id} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+  }
+}
